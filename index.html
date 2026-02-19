@@ -3,182 +3,357 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Debolina Dutta | Research Analyst</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Debolina Dutta | Organic Chemist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #0f172a; /* Deep Navy */
-            --accent: #0ea5e9;  /* Bright Blue */
-            --gold: #f59e0b;    /* Highlight Gold */
-            --text-main: #1e293b;
-            --text-light: #64748b;
+            --primary: #0f766e; /* Elegant Teal */
+            --primary-light: #ccfbf1;
+            --secondary: #1e293b; /* Slate Dark */
+            --text-gray: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        * { box-sizing: border-box; transition: all 0.3s ease; }
-        
-        body { 
-            font-family: 'Inter', -apple-system, sans-serif; 
-            line-height: 1.7; 
-            color: var(--text-main); 
-            margin: 0; 
-            background: #f8fafc; 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
         }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--secondary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3 { font-weight: 600; line-height: 1.2; }
+        h2 { font-size: 2.2rem; color: var(--secondary); margin-bottom: 2rem; text-align: center; }
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+        
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: var(--secondary); font-weight: 500; transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary); }
 
         /* Hero Section */
-        header { 
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: white; 
-            text-align: center; 
-            padding: 100px 20px;
-            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
-        }
-
-        .badge {
-            background: var(--gold);
-            color: var(--primary);
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            display: inline-block;
-        }
-
-        h1 { margin: 10px 0; font-size: 3rem; letter-spacing: -1px; }
-        
-        .hero-sub { 
-            font-size: 1.2rem; 
-            color: #94a3b8; 
-            max-width: 600px; 
-            margin: 0 auto 2rem; 
-        }
-
-        .container { max-width: 900px; margin: -50px auto 50px; padding: 0 20px; }
-
-        /* Card Style */
-        section { 
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            padding: 40px; 
-            margin-bottom: 30px; 
-            border-radius: 16px; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            border: 1px solid rgba(255,255,255,0.3);
-        }
-
-        h2 { 
-            font-size: 1.5rem;
-            color: var(--primary); 
+        .hero {
+            height: 100vh;
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-top: 0;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            background: linear-gradient(135deg, rgba(204, 251, 241, 0.5) 0%, rgba(248, 250, 252, 1) 100%);
+            margin-top: 60px;
         }
 
-        h2::before {
-            content: "";
-            width: 4px;
-            height: 24px;
-            background: var(--accent);
-            border-radius: 4px;
-        }
-
-        /* New Role Highlight */
-        .work-card {
-            border-left: 4px solid var(--accent);
-            padding-left: 20px;
-            margin: 20px 0;
-        }
-
-        .tag-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .hero-content { max-width: 800px; }
+        .hero-subtitle { color: var(--primary); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; color: var(--secondary); }
+        .hero p { font-size: 1.2rem; color: var(--text-gray); margin-bottom: 2rem; }
         
-        .tag { 
-            background: #f1f5f9; 
-            color: #475569; 
-            padding: 6px 14px; 
-            border-radius: 8px; 
-            font-size: 0.85rem; 
-            font-weight: 500;
-        }
-
-        .tag:hover { background: var(--accent); color: white; transform: translateY(-2px); }
-
-        .contact-btn {
+        .btn {
             display: inline-block;
-            background: var(--accent);
-            color: white;
-            padding: 12px 30px;
-            border-radius: 8px;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
             text-decoration: none;
-            font-weight: bold;
-            margin-top: 10px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+        }
+        .btn-primary { background: var(--primary); color: var(--white); }
+        .btn-primary:hover { background: transparent; color: var(--primary); }
+        .btn-outline { background: transparent; color: var(--primary); margin-left: 1rem; }
+        .btn-outline:hover { background: var(--primary); color: var(--white); }
+
+        /* Layout Container */
+        .container { max-width: 1200px; margin: 0 auto; padding: 5rem 5%; }
+
+        /* Timeline (Experience & Education) */
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--primary-light);
+            top: 0; bottom: 0; left: 20px;
+        }
+        
+        .timeline-item { position: relative; padding-left: 60px; margin-bottom: 3rem; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 2px var(--primary-light);
+            left: 11px;
+            top: 5px;
+        }
+        .timeline-date { color: var(--primary); font-weight: 600; margin-bottom: 0.5rem; }
+        .timeline-content {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .timeline-content h3 { color: var(--secondary); margin-bottom: 0.2rem; }
+        .timeline-content h4 { color: var(--text-gray); font-weight: 400; margin-bottom: 1rem; font-size: 0.95rem; }
+
+        /* Skills Section */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .skill-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-top: 4px solid var(--primary);
+        }
+        .skill-card h3 { margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
+        .tags { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+        .tag {
+            background: var(--bg-light);
+            color: var(--secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(0,0,0,0.05);
         }
 
-        .contact-btn:hover { background: #0284c7; transform: scale(1.05); }
+        /* Multi-column simple sections */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        @media(max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+        
+        .list-card { background: var(--white); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .list-card ul { list-style: none; }
+        .list-card ul li { margin-bottom: 1rem; padding-left: 1.5rem; position: relative; color: var(--text-gray); }
+        .list-card ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
 
-        footer { text-align: center; padding: 40px; color: var(--text-light); font-size: 0.9rem; }
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 5%;
+        }
+        .socials { margin-bottom: 1.5rem; }
+        .socials a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: var(--transition);
+        }
+        .socials a:hover { color: var(--primary); transform: translateY(-3px); display: inline-block; }
 
-        @media (max-width: 600px) {
-            h1 { font-size: 2rem; }
-            section { padding: 25px; }
+        /* Scroll Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; /* Can add hamburger menu later if needed */ }
+            .btn-outline { margin-left: 0; margin-top: 1rem; display: block; }
         }
     </style>
 </head>
 <body>
 
-<header>
-    <div class="badge">Career Milestone</div>
-    <h1>Debolina Dutta</h1>
-    <p class="hero-sub">MSc Organic Chemistry Graduate & <br><strong>Upcoming Junior Research Analyst at Excelra</strong></p>
-    <div class="socials">
-        <a href="mailto:devlinadatta618@gmail.com" style="color: white; font-size: 1.5rem; margin: 0 15px;"><i class="fas fa-envelope"></i></a>
-        <a href="https://linkedin.com/in/debolina2001" target="_blank" style="color: white; font-size: 1.5rem; margin: 0 15px;"><i class="fab fa-linkedin"></i></a>
-    </div>
-</header>
+    <nav>
+        <a href="#" class="logo">DD.</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience & Education</a>
+            <a href="#skills">Expertise</a>
+            <a href="#projects">Projects</a>
+        </div>
+    </nav>
 
-<div class="container">
-    <section>
-        <h2>Current & Upcoming</h2>
-        <div class="work-card">
-            <h3 style="margin:0">Junior Research Analyst</h3>
-            <p style="color: var(--accent); font-weight: bold; margin: 5px 0;">Excelra | Upcoming</p>
-            <p>Ready to contribute to data-driven research and chemical informatics, leveraging my strong foundation in Organic Chemistry and analytical synthesis.</p>
+    <section class="hero" id="home">
+        <div class="hero-content reveal">
+            <p class="hero-subtitle">MSc Organic Chemistry</p>
+            <h1>Debolina Dutta</h1>
+            <p>Translating analytical chemistry fundamentals into impactful pharmaceutical workflows. Upcoming Junior Research Analyst at Excelra.</p>
+            <div>
+                <a href="#experience" class="btn btn-primary">View My Journey</a>
+                <a href="mailto:devlinadatta618@gmail.com" class="btn btn-outline">Contact Me</a>
+            </div>
         </div>
     </section>
 
-    <section>
-        <h2>Education</h2>
-        <p><strong>M.Sc. Organic Chemistry</strong> | Calcutta University <span style="float:right; color:var(--text-light)">2022 - 2024</span><br>
-        <small>Specialization in Synthetic Methods | First Class</small></p>
-        
-        <p><strong>B.Sc. Chemistry</strong> | Kalyani University <span style="float:right; color:var(--text-light)">2019 - 2022</span><br>
-        <small>Honors | First Class</small></p>
-    </section>
+    <section id="experience" class="container">
+        <h2 class="reveal">Career & Education</h2>
+        <div class="timeline reveal">
+            
+            <div class="timeline-item">
+                <div class="timeline-date">Upcoming</div>
+                <div class="timeline-content">
+                    <h3>Junior Research Analyst</h3>
+                    <h4>Excelra</h4>
+                    <p style="color: var(--text-gray); font-size: 0.95rem;">Preparing to leverage strong analytical frameworks and organic synthesis fundamentals in a regulated, data-driven research environment.</p>
+                </div>
+            </div>
 
-    <section>
-        <h2>Laboratory Expertise</h2>
-        <div class="tag-container">
-            <span class="tag">Organic Synthesis</span>
-            <span class="tag">HPLC / GC</span>
-            <span class="tag">NMR & IR Spectroscopy</span>
-            <span class="tag">UV-VIS Analysis</span>
-            <span class="tag">GMP / GLP Standards</span>
-            <span class="tag">ChemDraw</span>
-            <span class="tag">Analytical Documentation</span>
+            <div class="timeline-item">
+                <div class="timeline-date">2022 — 2024</div>
+                <div class="timeline-content">
+                    <h3>Master of Science (MSc) in Organic Chemistry</h3>
+                    <h4>Calcutta University • First Class</h4>
+                    <p style="color: var(--text-gray); font-size: 0.95rem;">Specialization in advanced organic synthetic methods, structural analysis, and standard laboratory documentation (GMP/GLP awareness).</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">2019 — 2022</div>
+                <div class="timeline-content">
+                    <h3>Bachelor of Science (BSc) in Chemistry</h3>
+                    <h4>Kalyani University • First Class</h4>
+                    <p style="color: var(--text-gray); font-size: 0.95rem;">Built a rigorous foundation in core chemical principles, quantitative analysis, and laboratory safety protocols.</p>
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <section style="text-align: center;">
-        <h2>Let's Connect</h2>
-        <p>Open to professional discussions regarding QC/QA and Research Analytics.</p>
-        <a href="mailto:devlinadatta618@gmail.com" class="contact-btn">Get In Touch</a>
-    </section>
-</div>
+    <section id="skills" class="container" style="background: var(--white); border-radius: 20px;">
+        <h2 class="reveal">Technical Expertise</h2>
+        <div class="skills-grid reveal">
+            
+            <div class="skill-card">
+                <h3><i class="fas fa-flask"></i> Laboratory Techniques</h3>
+                <div class="tags">
+                    <span class="tag">Organic Synthesis</span>
+                    <span class="tag">GMP / GLP Basics</span>
+                    <span class="tag">Lab Safety Protocols</span>
+                    <span class="tag">Quality Control (QC)</span>
+                </div>
+            </div>
 
-<footer>
-    <p>&copy; 2025 Debolina Dutta • debolina.kiranmoy.com</p>
-</footer>
+            <div class="skill-card">
+                <h3><i class="fas fa-microscope"></i> Instrumentation</h3>
+                <div class="tags">
+                    <span class="tag">HPLC</span>
+                    <span class="tag">Gas Chromatography (GC)</span>
+                    <span class="tag">NMR Spectroscopy</span>
+                    <span class="tag">IR Spectroscopy</span>
+                    <span class="tag">UV-VIS</span>
+                    <span class="tag">TLC & Paper Chromatography</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3><i class="fas fa-laptop-code"></i> Software & Tools</h3>
+                <div class="tags">
+                    <span class="tag">ChemDraw</span>
+                    <span class="tag">KingDraw</span>
+                    <span class="tag">MS Excel</span>
+                    <span class="tag">Data Documentation</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects" class="container">
+        <h2 class="reveal">Research & Beyond</h2>
+        <div class="grid-2 reveal">
+            
+            <div class="list-card">
+                <h3 style="margin-bottom: 1.5rem; color: var(--secondary);"><i class="fas fa-book-open" style="color: var(--primary);"></i> Academic Projects</h3>
+                <ul>
+                    <li>
+                        <strong style="color: var(--secondary);">Pt-Si nano catalyzed C=C oxidative cleavage</strong><br>
+                        <small>Supervisor: Prof. Dilip K. Maity (2024)</small>
+                    </li>
+                    <li>
+                        <strong style="color: var(--secondary);">Synthetic methods of some quinoline alkaloids</strong><br>
+                        <small>Supervisor: Dr. Mousumi Roy C. (2022)</small>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="list-card">
+                <h3 style="margin-bottom: 1.5rem; color: var(--secondary);"><i class="fas fa-award" style="color: var(--primary);"></i> Certifications & Interests</h3>
+                <ul>
+                    <li>Nestlé e-certificate (2025)</li>
+                    <li>Green Chemistry: What, Why, and How (Calcutta University, 2024)</li>
+                    <li>Photoluminescence in inorganic molecules (Calcutta University, 2023)</li>
+                </ul>
+                <div style="margin-top: 1.5rem; border-top: 1px solid #eee; padding-top: 1rem;">
+                    <strong style="color: var(--secondary);">Interests:</strong> Kathak Dancer, Chess, Drawing, Former Class Representative.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="socials">
+            <a href="mailto:devlinadatta618@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/debolina2001" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p>&copy; 2025 Debolina Dutta. Hosted at debolina.kiranmoy.com.</p>
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger once on load
+    </script>
 
 </body>
 </html>
